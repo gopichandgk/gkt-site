@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMI calculator with amortization schedule | GKT</title>
+  <meta name="description" content="Loan EMI calculator with a monthly and yearly amortization schedule, prepayments, a balance chart and CSV download.">
+  <meta property="og:title" content="EMI calculator with amortization schedule">
+  <meta property="og:description" content="Loan EMI calculator with a monthly and yearly amortization schedule, prepayments, a balance chart and CSV download.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gophoeniks.com/tools/emi-calculator.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gkt.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EMI calculator with amortization schedule","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"publisher":{"@type":"Organization","name":"GKT Pvt Ltd"}}</script>
+</head>
+<body class="theme-gkt">
+<nav class="gkt-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">GKT</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="./" class="active">Tools</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="dcf-calculator.html">DCF</a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html" aria-current="page">EMI</a></div></div>
+</nav>
+<main>
+<h1>EMI calculator</h1>
+<p class="lede">Work out the monthly instalment on a home, car or personal loan, see how much of each payment goes to interest, and how much a regular prepayment saves.</p>
+<div class="layout">
+  <form class="card" id="form">
+    <h2>Loan details</h2>
+    <div class="field"><label for="amt">Loan amount</label><div class="input-affix"><span>&#8377;</span><input id="amt" type="number" step="any" value="5000000" inputmode="decimal"></div></div>
+    <div class="field"><label for="rate">Interest rate per year</label><div class="input-affix"><input id="rate" type="number" step="any" value="8.5"><span>%</span></div></div>
+    <div class="row2">
+      <div class="field"><label for="ten">Tenure</label><input id="ten" type="number" step="1" min="1" value="20"></div>
+      <div class="field"><label for="unit">In</label><select id="unit"><option value="y">Years</option><option value="m">Months</option></select></div>
+    </div>
+    <div class="field"><label for="extra">Extra payment every month (optional)</label><div class="input-affix"><span>&#8377;</span><input id="extra" type="number" step="any" min="0" value="0"></div><span class="hint">Paid on top of the EMI to reduce the loan faster.</span></div>
+    <div class="field"><label for="start">First EMI month (optional)</label><input id="start" type="month"></div>
+    <div class="btn-row"><button type="button" class="btn" id="share">Copy link to these inputs</button><button type="button" class="btn" id="csv">Download schedule (CSV)</button></div>
+  </form>
+  <section aria-live="polite">
+    <div class="card">
+      <div class="error" id="err"></div>
+      <div class="stats">
+        <div class="stat hero"><div class="k">Monthly EMI</div><div class="v" id="emi">&mdash;</div></div>
+        <div class="stat"><div class="k">Total interest</div><div class="v" id="int">&mdash;</div><div class="s" id="intShare"></div></div>
+        <div class="stat"><div class="k">Total of all payments</div><div class="v" id="tot">&mdash;</div></div>
+        <div class="stat" id="saveStat" hidden><div class="k">Prepayment saves</div><div class="v pos" id="saved">&mdash;</div><div class="s" id="savedS"></div></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div id="chart"></div>
+    </div>
+    <div class="card">
+      <h2>Amortization schedule</h2>
+      <div class="seg" id="view"><button type="button" data-value="y" aria-pressed="true">Yearly</button><button type="button" data-value="m" aria-pressed="false">Monthly</button></div>
+      <div class="table-wrap" style="max-height:520px;overflow:auto"><table id="tbl"></table></div>
+    </div>
+  </section>
+</div>
+<details class="card"><summary>How this calculator works</summary>
+  <ul class="notes">
+    <li>EMI = P &times; r &times; (1 + r)<sup>n</sup> &divide; ((1 + r)<sup>n</sup> &minus; 1), where P is the loan, r is the yearly rate &divide; 12 and n is the number of months.</li>
+    <li>Each month, interest is charged on the balance left, and the rest of the EMI repays the loan. Early payments are mostly interest.</li>
+    <li>An extra monthly payment goes straight to the balance, so the EMI stays the same and the loan ends sooner.</li>
+    <li>Lenders may round the EMI, charge processing fees, or calculate interest daily. Your loan statement is the final word.</li>
+  </ul>
+</details>
+<p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; <span id="yr"></span> GKT Pvt Ltd. All rights reserved.</p>
+    <p>Building Proprietary Trading Intelligence and Systems</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="./">Tools</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/fincalc.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/js/emi.js"></script>
+</body>
+</html>

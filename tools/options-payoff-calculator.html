@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options payoff calculator with strategy charts | GKT</title>
+  <meta name="description" content="Build option strategies leg by leg and see the payoff at expiry and today, with max profit, max loss and breakevens.">
+  <meta property="og:title" content="Options payoff calculator with strategy charts">
+  <meta property="og:description" content="Build option strategies leg by leg and see the payoff at expiry and today, with max profit, max loss and breakevens.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gophoeniks.com/tools/options-payoff-calculator.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gkt.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Options payoff calculator with strategy charts","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"publisher":{"@type":"Organization","name":"GKT Pvt Ltd"}}</script>
+</head>
+<body class="theme-gkt">
+<nav class="gkt-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">GKT</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="./" class="active">Tools</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="dcf-calculator.html">DCF</a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html" aria-current="page">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
+</nav>
+<main>
+<h1>Options payoff calculator</h1>
+<p class="lede">Build a strategy leg by leg, or load a common one, and see what it makes or loses at expiry and today. Max profit, max loss and breakevens are worked out exactly from your legs.</p>
+<div class="card" id="settings">
+  <div class="error" id="err"></div>
+  <div class="tools-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
+    <div class="field"><label for="spot">Underlying price</label><input id="spot" type="number" step="any" value="24000"></div>
+    <div class="field"><label for="lot">Lot size</label><input id="lot" type="number" step="1" min="1" value="75"></div>
+    <div class="field"><label for="days">Days to expiry</label><input id="days" type="number" step="1" min="0" value="10"></div>
+    <div class="field"><label for="iv">Implied volatility</label><div class="input-affix"><input id="iv" type="number" step="any" value="14"><span>%</span></div></div>
+    <div class="field"><label for="rate">Interest rate</label><div class="input-affix"><input id="rate" type="number" step="any" value="6.5"><span>%</span></div></div>
+    <div class="field"><label for="range">Chart range</label><div class="input-affix"><span>&plusmn;</span><input id="range" type="number" step="any" value="8"><span>%</span></div></div>
+  </div>
+  <span class="label">Strategy</span>
+  <div class="btn-row" id="presets" style="margin-bottom:12px">
+    <button type="button" class="btn small" data-p="long-call">Long call</button>
+    <button type="button" class="btn small" data-p="long-put">Long put</button>
+    <button type="button" class="btn small" data-p="bull-call">Bull call spread</button>
+    <button type="button" class="btn small" data-p="bear-put">Bear put spread</button>
+    <button type="button" class="btn small" data-p="long-straddle">Long straddle</button>
+    <button type="button" class="btn small" data-p="short-straddle">Short straddle</button>
+    <button type="button" class="btn small" data-p="short-strangle">Short strangle</button>
+    <button type="button" class="btn small" data-p="iron-condor">Iron condor</button>
+    <button type="button" class="btn small" data-p="iron-butterfly">Iron butterfly</button>
+    <button type="button" class="btn small" data-p="covered-call">Covered call</button>
+  </div>
+  <div class="table-wrap"><table class="legs"><thead><tr><th>Buy or sell</th><th>Instrument</th><th>Strike or futures price</th><th>Premium</th><th>Lots</th><th>IV % (optional)</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="legs"></tbody></table></div>
+  <div class="btn-row"><button type="button" class="btn small" id="add">Add leg</button></div>
+  <p class="hint">Strategy buttons fill in example premiums from a Black-Scholes price at your volatility. Replace them with live quotes from your broker.</p>
+</div>
+
+<section class="card" aria-live="polite">
+  <div class="stats">
+    <div class="stat"><div class="k">Max profit</div><div class="v" id="maxp">&mdash;</div></div>
+    <div class="stat"><div class="k">Max loss</div><div class="v" id="maxl">&mdash;</div></div>
+    <div class="stat"><div class="k">Breakeven at expiry</div><div class="v" id="be" style="font-size:18px">&mdash;</div></div>
+    <div class="stat"><div class="k">Net premium</div><div class="v" id="net">&mdash;</div><div class="s" id="netS"></div></div>
+    <div class="stat"><div class="k">Reward to risk</div><div class="v" id="rr">&mdash;</div></div>
+    <div class="stat"><div class="k">Profit or loss today</div><div class="v" id="today">&mdash;</div><div class="s">At the current price, Black-Scholes</div></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="chart" aria-describedby="chartNote"></div>
+  <p class="hint" id="chartNote">Green shading is profit at expiry and red is loss. Move along the chart, or focus it and use the arrow keys, to read values.</p>
+  <h3>Profit or loss at key prices</h3>
+  <div class="table-wrap"><table id="tbl"></table></div>
+</section>
+
+<details class="card"><summary>How this calculator works</summary>
+  <ul class="notes">
+    <li>At expiry, a call pays the price minus the strike when that is positive, and a put pays the strike minus the price. Your profit is that payoff minus the premium you paid, or the premium you received minus the payoff for a sold option.</li>
+    <li>The "today" line values each option with Black-Scholes using the days to expiry, interest rate and volatility you entered (or a leg's own IV). It ignores dividends.</li>
+    <li>Futures legs gain or lose one rupee per point per unit, from the futures price you entered.</li>
+    <li>Max profit or loss is "Unlimited" when the payoff keeps rising or falling as the price goes up. Losses on the downside stop when the price reaches zero.</li>
+  </ul>
+</details>
+<p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; <span id="yr"></span> GKT Pvt Ltd. All rights reserved.</p>
+    <p>Building Proprietary Trading Intelligence and Systems</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="./">Tools</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/fincalc.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/legs.js"></script>
+<script src="assets/js/payoff.js"></script>
+</body>
+</html>

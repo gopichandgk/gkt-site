@@ -1,0 +1,129 @@
+/* GKT theme: matches the main site's menu, fonts, colours and footer. Loaded after style.css. */
+:root {
+  color-scheme: light;
+  --brand: #c0392b;
+  --brand-dark: #a93226;
+  --brand-ink: #ffffff;
+  --page: #f8f9fa;
+  --surface: #ffffff;
+  --surface-2: #f8f9fa;
+  --text: #1a1a1a;
+  --text-2: #666666;
+  --border: #e6e8eb;
+  --grid: #eceef1;
+  --axis: #c9cdd2;
+  --good: #1e7e34;
+  --bad: #c0392b;
+  --good-fill: rgba(30, 126, 52, 0.09);
+  --bad-fill: rgba(192, 57, 43, 0.08);
+  --series-1: #1a1a1a;
+  --series-2: #c0392b;
+  --radius: 16px;
+  --shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+/* The main site has no dark mode, so keep these pages light too. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+    --brand: #c0392b; --brand-ink: #ffffff; --page: #f8f9fa; --surface: #ffffff; --surface-2: #f8f9fa;
+    --text: #1a1a1a; --text-2: #666666; --border: #e6e8eb; --grid: #eceef1; --axis: #c9cdd2;
+    --good: #1e7e34; --bad: #c0392b; --good-fill: rgba(30, 126, 52, 0.09); --bad-fill: rgba(192, 57, 43, 0.08);
+    --series-1: #1a1a1a; --series-2: #c0392b;
+  }
+}
+
+body.theme-gkt { background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); color: #333; min-height: 100vh; display: flex; flex-direction: column; }
+.theme-gkt main { width: 100%; max-width: 1200px; padding: 2.5rem 2rem 3rem; flex: 1 0 auto; }
+
+/* Top menu, same as services.html and contact.html */
+.gkt-nav { background: rgba(255, 255, 255, 0.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05); position: sticky; top: 0; z-index: 1000; }
+.gkt-nav .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.gkt-nav .logo { font-size: 1.5rem; font-weight: 800; color: #c0392b; text-decoration: none; }
+.gkt-nav .nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.gkt-nav .nav-links a { color: #333; text-decoration: none; font-weight: 500; transition: color 0.3s ease; position: relative; }
+.gkt-nav .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); transition: width 0.3s ease; }
+.gkt-nav .nav-links a:hover, .gkt-nav .nav-links a.active { color: #c0392b; }
+.gkt-nav .nav-links a:hover::after, .gkt-nav .nav-links a.active::after { width: 100%; }
+
+/* Second row: the calculators. Scrolls sideways on a phone. */
+.tool-tabs { border-top: 1px solid rgba(0, 0, 0, 0.05); }
+.tool-tabs-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; gap: 1.75rem; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tool-tabs-inner::-webkit-scrollbar { display: none; }
+.tool-tabs a { flex: none; padding: 0.7rem 0; font-size: 0.9rem; font-weight: 500; color: #666; text-decoration: none;
+  border-bottom: 2px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
+.tool-tabs a:hover { color: #1a1a1a; }
+.tool-tabs a[aria-current="page"] { color: #c0392b; border-bottom-color: #c0392b; font-weight: 600; }
+
+/* Type */
+.theme-gkt h1 { font-size: 2.5rem; font-weight: 800; color: #1a1a1a; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+.theme-gkt h2 { font-weight: 700; color: #1a1a1a; letter-spacing: -0.01em; }
+.theme-gkt .lede { font-size: 1.1rem; line-height: 1.7; color: #666; margin-bottom: 2rem; }
+
+/* Cards and inputs */
+.theme-gkt .card { border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: var(--shadow); padding: 1.5rem; }
+.theme-gkt .card + .card { margin-top: 1.5rem; }
+.theme-gkt .layout { gap: 1.5rem; }
+.theme-gkt input[type="number"], .theme-gkt input[type="text"], .theme-gkt input[type="date"], .theme-gkt select, .theme-gkt textarea {
+  border-radius: 10px; border-color: #e1e4e8; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.theme-gkt input:focus, .theme-gkt select:focus, .theme-gkt textarea:focus {
+  outline: none; border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12); }
+.theme-gkt .input-affix span:first-child { border-radius: 10px 0 0 10px; }
+.theme-gkt .input-affix span:last-child { border-radius: 0 10px 10px 0; }
+.theme-gkt .input-affix input:first-child { border-radius: 10px 0 0 10px; }
+.theme-gkt .input-affix input:last-child { border-radius: 0 10px 10px 0; }
+.theme-gkt .input-affix input:not(:first-child):not(:last-child) { border-radius: 0; }
+
+/* Buttons: pill shape like the main site */
+.theme-gkt .btn { border-radius: 50px; padding: 8px 18px; font-weight: 500; transition: all 0.2s ease; }
+.theme-gkt .btn.small { padding: 4px 12px; }
+.theme-gkt .btn.icon { padding: 0; border-radius: 50%; }
+.theme-gkt .btn.primary { background: #c0392b; border-color: #c0392b; box-shadow: 0 6px 18px rgba(192, 57, 43, 0.22); }
+.theme-gkt .btn.primary:hover { background: #a93226; border-color: #a93226; filter: none; transform: translateY(-1px); }
+.theme-gkt .seg { border-radius: 50px; padding: 3px; background: #f1f3f5; border-color: transparent; }
+.theme-gkt .seg button { border-radius: 50px; background: transparent; }
+.theme-gkt .seg button[aria-pressed="true"] { background: #ffffff; color: #c0392b; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+
+/* Results */
+.theme-gkt .stat { border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.04); }
+.theme-gkt .stat .v { font-weight: 700; color: #1a1a1a; letter-spacing: -0.01em; }
+.theme-gkt .stat .v.pos { color: var(--good); }
+.theme-gkt .stat .v.neg { color: var(--bad); }
+.theme-gkt .stat.hero { background: #fff5f4; border-color: rgba(192, 57, 43, 0.15); }
+.theme-gkt .table-wrap { border-radius: 12px; }
+.theme-gkt th { font-weight: 600; color: #444; }
+
+/* Tools home */
+.theme-gkt .tools-grid { gap: 1.5rem; }
+.theme-gkt .tool-card { border: 1px solid rgba(0, 0, 0, 0.05); border-radius: 20px; box-shadow: var(--shadow); padding: 1.75rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.theme-gkt .tool-card:hover { transform: translateY(-6px); box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12); border-color: rgba(0, 0, 0, 0.05); }
+.theme-gkt .tool-card h2 { font-size: 1.15rem; color: #c0392b; margin-bottom: 0.5rem; }
+.theme-gkt .tool-card p { line-height: 1.6; }
+
+.theme-gkt .disclaimer { border-top-color: rgba(0, 0, 0, 0.08); line-height: 1.6; }
+
+/* Footer, same as the home page */
+.theme-gkt .footer { background: #1a1a1a; color: #ffffff; padding: 3rem 2rem; text-align: center; font-size: 0.95rem; }
+.theme-gkt .footer-content { max-width: 1200px; margin: 0 auto; }
+.theme-gkt .footer p { color: rgba(255, 255, 255, 0.8); margin: 0 0 0.5rem; }
+.theme-gkt .footer-links { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+.theme-gkt .footer-links a { color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s ease; }
+.theme-gkt .footer-links a:hover { color: #ffffff; }
+
+@media (max-width: 768px) {
+  .gkt-nav .nav-container { padding: 0.85rem 1rem; }
+  .gkt-nav .nav-links { gap: 1rem; font-size: 0.9rem; }
+  .tool-tabs-inner { padding: 0 1rem; gap: 1.25rem; }
+  .theme-gkt main { padding: 1.5rem 1rem 2rem; }
+  .theme-gkt h1 { font-size: 1.85rem; }
+  .theme-gkt .card { padding: 1.1rem; }
+}
+@media (max-width: 380px) {
+  .gkt-nav .logo { font-size: 1.25rem; }
+  .gkt-nav .nav-links { gap: 0.75rem; font-size: 0.85rem; }
+}
+@media print { .gkt-nav, .theme-gkt .footer { display: none !important; } }
