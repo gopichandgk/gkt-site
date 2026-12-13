@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F&amp;O margin calculator (SPAN-style estimate) | GKT</title>
+  <meta name="description" content="Estimate the margin for futures and options positions with a SPAN-style scenario scan plus exposure margin, using your own inputs.">
+  <meta property="og:title" content="F&amp;O margin calculator (SPAN-style estimate)">
+  <meta property="og:description" content="Estimate the margin for futures and options positions with a SPAN-style scenario scan plus exposure margin, using your own inputs.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gophoeniks.com/tools/fno-margin-calculator.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gkt.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"F&O margin calculator (SPAN-style estimate)","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"publisher":{"@type":"Organization","name":"GKT Pvt Ltd"}}</script>
+</head>
+<body class="theme-gkt">
+<nav class="gkt-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">GKT</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="./" class="active">Tools</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="dcf-calculator.html">DCF</a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="fno-margin-calculator.html" aria-current="page">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
+</nav>
+<main>
+<h1>F&amp;O margin calculator</h1>
+<p class="lede">Estimate the margin your broker blocks for futures and options positions on one underlying. It runs a SPAN-style risk scan on your inputs and adds exposure margin, so hedged positions get credit for their hedges. Every exchange figure is an input you can change.</p>
+<div class="card">
+  <h2>Underlying and risk settings</h2>
+  <div class="error" id="err"></div>
+  <div class="tools-grid" id="settings" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px">
+    <div class="field"><label for="spot">Underlying price</label><input id="spot" type="number" step="any" value="24000"></div>
+    <div class="field"><label for="lot">Lot size</label><input id="lot" type="number" step="1" min="1" value="75"></div>
+    <div class="field"><label for="days">Days to expiry</label><input id="days" type="number" step="1" min="0" value="7"></div>
+    <div class="field"><label for="iv">Implied volatility</label><div class="input-affix"><input id="iv" type="number" step="any" value="14"><span>%</span></div></div>
+    <div class="field"><label for="rate">Interest rate</label><div class="input-affix"><input id="rate" type="number" step="any" value="6.5"><span>%</span></div></div>
+    <div class="field"><label for="scan">Price scan range</label><div class="input-affix"><input id="scan" type="number" step="any" value="9"><span>%</span></div><span class="hint">Roughly the SPAN % for this underlying.</span></div>
+    <div class="field"><label for="vscan">Volatility scan</label><div class="input-affix"><input id="vscan" type="number" step="any" value="4"><span>pts</span></div></div>
+    <div class="field"><label for="expo">Exposure margin</label><div class="input-affix"><input id="expo" type="number" step="any" value="2"><span>%</span></div><span class="hint">Of notional, on futures and sold options.</span></div>
+  </div>
+  <details><summary>Extreme move settings</summary>
+    <div class="row2" style="margin-top:10px">
+      <div class="field"><label for="xmult">Extreme move, times the scan range</label><input id="xmult" type="number" step="any" value="2"></div>
+      <div class="field"><label for="xcover">Share of extreme-move loss counted</label><div class="input-affix"><input id="xcover" type="number" step="any" value="35"><span>%</span></div></div>
+    </div>
+  </details>
+  <p class="hint">The example values are placeholders, not current exchange figures. Exchanges change scan ranges, exposure rates and lot sizes; check your broker's margin page or the exchange's SPAN files for today's numbers.</p>
+</div>
+
+<div class="card">
+  <h2>Positions</h2>
+  <div class="table-wrap"><table class="legs"><thead><tr><th>Buy or sell</th><th>Instrument</th><th>Strike or futures price</th><th>Premium</th><th>Lots</th><th>IV % (optional)</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="legs"></tbody></table></div>
+  <div class="btn-row"><button type="button" class="btn small" id="add">Add leg</button>
+    <label class="sr-only" for="preset">Load a strategy</label>
+    <select id="preset" style="width:auto;min-height:32px;padding:4px 8px;font-size:13px">
+      <option value="">Load a strategy&hellip;</option>
+      <option value="long-future">Long futures</option><option value="short-straddle">Short straddle</option>
+      <option value="short-strangle">Short strangle</option><option value="iron-condor">Iron condor</option>
+      <option value="bull-call">Bull call spread</option><option value="bear-put">Bear put spread</option>
+      <option value="covered-call">Covered call (futures + sold call)</option><option value="long-call">Long call</option>
+    </select>
+  </div>
+</div>
+
+<section class="card" aria-live="polite">
+  <h2>Estimated requirement</h2>
+  <div class="stats">
+    <div class="stat hero"><div class="k">Total margin (estimate)</div><div class="v" id="total">&mdash;</div><div class="s" id="hedge"></div></div>
+    <div class="stat"><div class="k">SPAN-style margin</div><div class="v" id="span">&mdash;</div><div class="s" id="worst"></div></div>
+    <div class="stat"><div class="k">Exposure margin</div><div class="v" id="exposure">&mdash;</div><div class="s" id="expBase"></div></div>
+    <div class="stat"><div class="k">Premium you pay</div><div class="v" id="paid">&mdash;</div></div>
+    <div class="stat"><div class="k">Premium you receive</div><div class="v" id="recd">&mdash;</div></div>
+    <div class="stat"><div class="k">Your own cash needed</div><div class="v" id="funds">&mdash;</div><div class="s">Margin plus premium paid, less premium received</div></div>
+  </div>
+  <h3>Risk scenarios</h3>
+  <p class="muted">Profit or loss on the whole position if the price and volatility move instantly. The worst row sets the SPAN-style margin.</p>
+  <div class="table-wrap"><table id="scen"></table></div>
+</section>
+
+<details class="card"><summary>How this estimate works</summary>
+  <ul class="notes">
+    <li>Each position is valued with Black-Scholes at today's price, then at 16 scenarios: price unchanged, up and down by one third, two thirds and all of the scan range, each with volatility up and down by the volatility scan, plus two extreme moves of which only a share of the loss counts. This is how SPAN risk arrays are built.</li>
+    <li>SPAN-style margin = the largest scenario loss minus the net option value, as SPAN does it: options you buy count as cover because you pay for them in full, and options you sell add their current value.</li>
+    <li>Your own cash needed assumes your broker credits the premium you receive toward margin, as most do. If yours doesn't, you need the total margin plus the premium you pay.</li>
+    <li>Exposure margin = exposure % &times; notional value of futures (futures price &times; quantity) and of sold options (underlying price &times; quantity).</li>
+    <li>Bought options need only their premium. Sold options and futures need margin.</li>
+    <li>Not modelled: calendar spread charges, short option minimum charge, additional or special margins, delivery margins for stock derivatives near expiry, and broker-specific add-ons. Your broker's figure can differ.</li>
+  </ul>
+</details>
+<p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; <span id="yr"></span> GKT Pvt Ltd. All rights reserved.</p>
+    <p>Building Proprietary Trading Intelligence and Systems</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="./">Tools</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/fincalc.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/legs.js"></script>
+<script src="assets/js/margin.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XIRR calculator for SIPs and irregular cash flows | GKT</title>
+  <meta name="description" content="Calculate XIRR for mutual fund SIPs or any dated cash flows. Same method as Excel XIRR. Paste rows from a spreadsheet.">
+  <meta property="og:title" content="XIRR calculator for SIPs and irregular cash flows">
+  <meta property="og:description" content="Calculate XIRR for mutual fund SIPs or any dated cash flows. Same method as Excel XIRR. Paste rows from a spreadsheet.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gophoeniks.com/tools/xirr-calculator.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gkt.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"XIRR calculator for SIPs and irregular cash flows","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"publisher":{"@type":"Organization","name":"GKT Pvt Ltd"}}</script>
+</head>
+<body class="theme-gkt">
+<nav class="gkt-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">GKT</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="./" class="active">Tools</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="dcf-calculator.html">DCF</a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html" aria-current="page">XIRR</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
+</nav>
+<main>
+<h1>XIRR calculator</h1>
+<p class="lede">XIRR is the yearly return on money that goes in and comes out on different dates, such as SIPs, top-ups and partial withdrawals. It uses the same method as Excel's XIRR.</p>
+<div class="layout">
+  <div class="card" id="form">
+    <h2>Inputs</h2>
+    <div class="seg" id="mode"><button type="button" data-value="flows" aria-pressed="true">Cash flows</button><button type="button" data-value="sip" aria-pressed="false">Monthly SIP</button></div>
+    <div id="flowsWrap">
+      <p class="hint" style="margin-top:0">Enter money you put in as a negative number and money you got back (or the value today) as a positive number.</p>
+      <div class="table-wrap"><table class="flows"><thead><tr><th>Date</th><th>Amount</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="btn-row"><button type="button" class="btn small" id="add">Add row</button><button type="button" class="btn small" id="clear">Clear all</button></div>
+      <details><summary>Paste from a spreadsheet</summary>
+        <p class="hint">One cash flow per line: date, then amount. Dates can be YYYY-MM-DD or DD/MM/YYYY. Columns can be separated by a tab, comma or semicolon.</p>
+        <textarea id="paste" placeholder="2023-04-05	-10000&#10;2023-05-05	-10000&#10;2024-04-05	26000"></textarea>
+        <div class="btn-row"><button type="button" class="btn small" id="usePaste">Use these rows</button></div>
+      </details>
+    </div>
+    <div id="sipWrap" hidden>
+      <div class="field"><label for="sipAmt">Monthly instalment</label><input id="sipAmt" type="number" step="any" value="10000"></div>
+      <div class="row2">
+        <div class="field"><label for="sipStart">First instalment date</label><input id="sipStart" type="date" value="2022-01-05"></div>
+        <div class="field"><label for="sipN">Number of instalments</label><input id="sipN" type="number" min="1" step="1" value="36"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="sipVal">Current value</label><input id="sipVal" type="number" step="any" value="450000"></div>
+        <div class="field"><label for="sipDate">Value as on</label><input id="sipDate" type="date" value="2025-01-05"></div>
+      </div>
+    </div>
+  </div>
+  <section aria-live="polite">
+    <div class="card">
+      <div class="error" id="err"></div>
+      <div class="stats">
+        <div class="stat hero"><div class="k">XIRR</div><div class="v" id="xirr">&mdash;</div><div class="s">Yearly return</div></div>
+        <div class="stat"><div class="k">Total invested</div><div class="v" id="inv">&mdash;</div></div>
+        <div class="stat"><div class="k">Total received or current value</div><div class="v" id="ret">&mdash;</div></div>
+        <div class="stat"><div class="k">Net gain</div><div class="v" id="gain">&mdash;</div><div class="s" id="absr"></div></div>
+      </div>
+      <p class="muted" id="span"></p>
+    </div>
+  </section>
+</div>
+<details class="card"><summary>How this calculator works</summary>
+  <ul class="notes">
+    <li>XIRR finds the rate r that makes the sum of amount &divide; (1 + r)<sup>days &divide; 365</sup> equal to zero, counting days from the first cash flow.</li>
+    <li>The result matches Microsoft Excel's XIRR and Google Sheets' XIRR for the same rows.</li>
+    <li>For a single deposit and a single value, XIRR equals CAGR.</li>
+  </ul>
+</details>
+<p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; <span id="yr"></span> GKT Pvt Ltd. All rights reserved.</p>
+    <p>Building Proprietary Trading Intelligence and Systems</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="./">Tools</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/fincalc.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/js/xirr.js"></script>
+</body>
+</html>

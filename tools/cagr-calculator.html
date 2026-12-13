@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAGR calculator: compound annual growth rate | GKT</title>
+  <meta name="description" content="Find the compound annual growth rate between two values, by years or by dates, and project future value at any growth rate.">
+  <meta property="og:title" content="CAGR calculator: compound annual growth rate">
+  <meta property="og:description" content="Find the compound annual growth rate between two values, by years or by dates, and project future value at any growth rate.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gophoeniks.com/tools/cagr-calculator.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gkt.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CAGR calculator: compound annual growth rate","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"publisher":{"@type":"Organization","name":"GKT Pvt Ltd"}}</script>
+</head>
+<body class="theme-gkt">
+<nav class="gkt-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">GKT</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="./" class="active">Tools</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="dcf-calculator.html">DCF</a><a href="cagr-calculator.html" aria-current="page">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
+</nav>
+<main>
+<h1>CAGR calculator</h1>
+<p class="lede">CAGR is the steady yearly growth rate that takes a starting value to an ending value. Use it to compare investments held for different lengths of time.</p>
+<div class="layout">
+  <form class="card" id="form">
+    <h2>Inputs</h2>
+    <div class="field"><label for="start">Starting value</label><input id="start" type="number" step="any" value="100000" inputmode="decimal"></div>
+    <div class="field"><label for="end">Ending value</label><input id="end" type="number" step="any" value="250000" inputmode="decimal"></div>
+    <span class="label">Period</span>
+    <div class="seg" id="mode"><button type="button" data-value="years" aria-pressed="true">In years</button><button type="button" data-value="dates" aria-pressed="false">Between dates</button></div>
+    <div class="field" id="yearsWrap"><label for="years">Number of years</label><input id="years" type="number" step="any" min="0" value="7"><span class="hint">Decimals work, for example 2.5 years.</span></div>
+    <div class="row2" id="datesWrap" hidden>
+      <div class="field"><label for="d1">Start date</label><input id="d1" type="date" value="2018-04-01"></div>
+      <div class="field"><label for="d2">End date</label><input id="d2" type="date" value="2025-04-01"></div>
+    </div>
+    <div class="btn-row"><button type="button" class="btn" id="share">Copy link to these inputs</button></div>
+  </form>
+  <section aria-live="polite">
+    <div class="card">
+      <div class="error" id="err"></div>
+      <div class="stats">
+        <div class="stat hero"><div class="k">CAGR</div><div class="v" id="cagr">&mdash;</div><div class="s" id="period"></div></div>
+        <div class="stat"><div class="k">Absolute return</div><div class="v" id="abs">&mdash;</div></div>
+        <div class="stat"><div class="k">Money multiplied by</div><div class="v" id="mult">&mdash;</div></div>
+      </div>
+      <h3>Growth path at this CAGR</h3>
+      <div class="table-wrap"><table id="tbl"></table></div>
+    </div>
+    <div class="card" id="fvCard">
+      <h2>Future value at a growth rate</h2>
+      <div class="row2">
+        <div class="field"><label for="fvStart">Amount today</label><input id="fvStart" type="number" step="any" value="100000"></div>
+        <div class="field"><label for="fvRate">Yearly growth</label><div class="input-affix"><input id="fvRate" type="number" step="any" value="12"><span>%</span></div></div>
+      </div>
+      <div class="field"><label for="fvYears">Years</label><input id="fvYears" type="number" step="any" value="10"></div>
+      <div class="stats"><div class="stat hero"><div class="k">Future value</div><div class="v" id="fv">&mdash;</div><div class="s" id="fvGain"></div></div></div>
+    </div>
+  </section>
+</div>
+<details class="card"><summary>How this calculator works</summary>
+  <ul class="notes">
+    <li>CAGR = (ending value &divide; starting value)<sup>1 &divide; years</sup> &minus; 1.</li>
+    <li>Between dates, years = days between the dates &divide; 365.</li>
+    <li>CAGR ignores money added or withdrawn along the way. For SIPs or several deposits, use the <a href="xirr-calculator.html">XIRR calculator</a>.</li>
+  </ul>
+</details>
+<p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; <span id="yr"></span> GKT Pvt Ltd. All rights reserved.</p>
+    <p>Building Proprietary Trading Intelligence and Systems</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="./">Tools</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/fincalc.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/js/cagr.js"></script>
+</body>
+</html>

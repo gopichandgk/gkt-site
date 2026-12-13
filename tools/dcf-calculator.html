@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCF calculator: intrinsic value per share | GKT</title>
+  <meta name="description" content="Discounted cash flow calculator with two growth stages, perpetual growth or exit multiple, net debt, and a sensitivity table.">
+  <meta property="og:title" content="DCF calculator: intrinsic value per share">
+  <meta property="og:description" content="Discounted cash flow calculator with two growth stages, perpetual growth or exit multiple, net debt, and a sensitivity table.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gophoeniks.com/tools/dcf-calculator.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gkt.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DCF calculator: intrinsic value per share","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"publisher":{"@type":"Organization","name":"GKT Pvt Ltd"}}</script>
+</head>
+<body class="theme-gkt">
+<nav class="gkt-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">GKT</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="./" class="active">Tools</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="dcf-calculator.html" aria-current="page">DCF</a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
+</nav>
+<main>
+<h1>DCF calculator</h1>
+<p class="lede">Estimate what a business is worth today from the free cash flow it can produce. Use one unit for every amount (for example &#8377; crore) and give the share count in the matching unit (crore shares).</p>
+<div class="layout">
+  <form class="card" id="form">
+    <h2>Inputs</h2>
+    <div class="field"><label for="fcf0">Latest annual free cash flow</label><input id="fcf0" type="number" step="any" value="1000" inputmode="decimal"><span class="hint">Operating cash flow minus capital expenditure, last 12 months.</span></div>
+    <div class="row2">
+      <div class="field"><label for="y1">Stage 1 years</label><input id="y1" type="number" min="0" max="30" step="1" value="5"></div>
+      <div class="field"><label for="g1">Stage 1 growth</label><div class="input-affix"><input id="g1" type="number" step="any" value="15"><span>%</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="y2">Stage 2 years</label><input id="y2" type="number" min="0" max="30" step="1" value="5"></div>
+      <div class="field"><label for="g2">Stage 2 growth</label><div class="input-affix"><input id="g2" type="number" step="any" value="10"><span>%</span></div></div>
+    </div>
+    <div class="field"><label for="wacc">Discount rate (WACC or required return)</label><div class="input-affix"><input id="wacc" type="number" step="any" value="12"><span>%</span></div></div>
+    <span class="label">Terminal value</span>
+    <div class="seg" id="tvMode"><button type="button" data-value="gordon" aria-pressed="true">Perpetual growth</button><button type="button" data-value="multiple" aria-pressed="false">Exit multiple</button></div>
+    <div class="field" id="tgWrap"><label for="tg">Terminal growth rate</label><div class="input-affix"><input id="tg" type="number" step="any" value="5"><span>%</span></div><span class="hint">Long-run growth, usually close to nominal GDP growth or lower.</span></div>
+    <div class="field" id="mulWrap" hidden><label for="mul">Exit multiple of final-year FCF</label><div class="input-affix"><input id="mul" type="number" step="any" value="20"><span>&times;</span></div></div>
+    <div class="field"><label for="debt">Net debt (debt minus cash)</label><input id="debt" type="number" step="any" value="0"><span class="hint">Enter a negative number if the company holds more cash than debt.</span></div>
+    <div class="row2">
+      <div class="field"><label for="shares">Shares outstanding</label><input id="shares" type="number" step="any" value="100"></div>
+      <div class="field"><label for="price">Current share price</label><input id="price" type="number" step="any" value="240"></div>
+    </div>
+    <label class="check"><input id="mid" type="checkbox"> Mid-year discounting (cash arrives through the year)</label>
+    <div class="btn-row"><button type="button" class="btn" id="share">Copy link to these inputs</button><button type="button" class="btn" id="csv">Download CSV</button></div>
+  </form>
+  <section aria-live="polite">
+    <div class="card">
+      <div class="error" id="err"></div>
+      <div class="stats">
+        <div class="stat hero"><div class="k">Intrinsic value per share</div><div class="v" id="ps">&mdash;</div><div class="s" id="upside"></div></div>
+        <div class="stat"><div class="k">Equity value</div><div class="v" id="eq">&mdash;</div></div>
+        <div class="stat"><div class="k">Enterprise value</div><div class="v" id="ev">&mdash;</div></div>
+        <div class="stat"><div class="k">Value from terminal year</div><div class="v" id="tvshare">&mdash;</div><div class="s">Share of enterprise value</div></div>
+      </div>
+      <h3>Year by year</h3>
+      <div class="table-wrap"><table id="tbl"></table></div>
+    </div>
+    <div class="card">
+      <h2>Sensitivity</h2>
+      <p class="muted" id="sensNote">Value per share as the discount rate and terminal growth change.</p>
+      <div class="table-wrap"><table id="sens"></table></div>
+    </div>
+  </section>
+</div>
+<details class="card"><summary>How this calculator works</summary>
+  <ul class="notes">
+    <li>Free cash flow grows at the stage 1 rate, then at the stage 2 rate. Each year is discounted at the discount rate.</li>
+    <li>Perpetual growth: terminal value = final-year FCF &times; (1 + g) &divide; (discount rate &minus; g). Exit multiple: terminal value = final-year FCF &times; multiple.</li>
+    <li>Enterprise value = present value of forecast cash flows + present value of terminal value. Equity value = enterprise value &minus; net debt.</li>
+    <li>When most of the value comes from the terminal year, the result depends heavily on your long-run assumptions.</li>
+  </ul>
+</details>
+<p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; <span id="yr"></span> GKT Pvt Ltd. All rights reserved.</p>
+    <p>Building Proprietary Trading Intelligence and Systems</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="./">Tools</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/fincalc.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/js/dcf.js"></script>
+</body>
+</html>
