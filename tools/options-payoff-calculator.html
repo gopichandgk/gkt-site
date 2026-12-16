@@ -77,6 +77,33 @@
   <div class="table-wrap"><table id="tbl"></table></div>
 </section>
 
+<section class="card explainer" aria-labelledby="about-payoff">
+  <h2 id="about-payoff">What is an options payoff chart?</h2>
+  <p>An options payoff chart shows what an options or futures position makes or loses at different prices of the underlying. This calculator draws it both at expiry and today. Build a strategy leg by leg, or load a common one such as a bull call spread, straddle or iron condor, and it works out the exact maximum profit, maximum loss and breakeven prices from your legs.</p>
+  <h3>How the payoff is calculated</h3>
+  <p>At expiry, a call is worth the underlying price minus the strike, or zero if that is negative. A put is worth the strike minus the underlying price, or zero. For an option you bought, profit is that value minus the premium you paid. For one you sold, profit is the premium you received minus that value. Multiply by the quantity and add up all legs. Futures gain or lose one rupee per point per unit. The &ldquo;today&rdquo; line prices each option with the Black-Scholes model, using your days to expiry, volatility and interest rate.</p>
+  <p class="formula">Call at expiry = max(S &minus; K, 0) &nbsp;&nbsp; Put at expiry = max(K &minus; S, 0)</p>
+  <p>Here S is the underlying price at expiry and K is the strike.</p>
+  <h3>Example</h3>
+  <p>An index is at 24,000. You buy the 24,000 call for &#8377;250 and sell the 24,300 call for &#8377;120, a bull call spread, on 50 units (an example lot size; check the current one). You pay a net &#8377;130 per unit, or &#8377;6,500.</p>
+  <ul>
+    <li><strong>Maximum loss:</strong> &#8377;6,500, if the index ends at or below 24,000.</li>
+    <li><strong>Maximum profit:</strong> &#8377;8,500, if it ends at or above 24,300. That is the 300-point gap minus the &#8377;130 paid, times 50.</li>
+    <li><strong>Breakeven:</strong> 24,130 at expiry.</li>
+    <li><strong>Reward to risk:</strong> about 1.31.</li>
+  </ul>
+  <h3>Frequently asked questions</h3>
+  <dl class="faq">
+    <dt>Why does it say &ldquo;Unlimited&rdquo;?</dt>
+    <dd>If the payoff keeps rising or falling as the price goes up, there is no cap. For example, selling the 24,000 call for &#8377;300 and the 24,000 put for &#8377;280 (a short straddle) on 50 units earns at most &#8377;29,000, breaks even at 23,420 and 24,580, and has unlimited loss on the upside.</dd>
+    <dt>Why is the &ldquo;today&rdquo; line different from the expiry line?</dt>
+    <dd>Before expiry, options still have time value. The today line estimates it with Black-Scholes, so it is smoother than the expiry line and moves toward it as expiry nears.</dd>
+    <dt>Are the example premiums real quotes?</dt>
+    <dd>No. The strategy buttons fill in premiums from a Black-Scholes price at your volatility. Replace them with live quotes from your broker before relying on the numbers.</dd>
+    <dt>Does it include brokerage, taxes or margin?</dt>
+    <dd>No. It shows trading profit or loss only. Use the <a href="fno-margin-calculator.html">F&amp;O margin calculator</a> for an estimate of the funds blocked.</dd>
+  </dl>
+</section>
 <details class="card"><summary>How this calculator works</summary>
   <ul class="notes">
     <li>At expiry, a call pays the price minus the strike when that is positive, and a put pays the strike minus the price. Your profit is that payoff minus the premium you paid, or the premium you received minus the payoff for a sold option.</li>
