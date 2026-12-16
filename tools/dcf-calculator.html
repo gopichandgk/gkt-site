@@ -77,6 +77,33 @@
     </div>
   </section>
 </div>
+<section class="card explainer" aria-labelledby="about-dcf">
+  <h2 id="about-dcf">What is a DCF valuation?</h2>
+  <p>A discounted cash flow (DCF) model estimates what a business is worth today from the free cash flow it can produce in future. This calculator projects free cash flow through two growth stages, adds a terminal value for the years after that, discounts everything back to today, subtracts net debt, and divides by the share count to get an intrinsic value per share. The sensitivity table shows how that value moves with the discount rate and terminal growth.</p>
+  <h3>How the value is calculated</h3>
+  <p>Grow the latest yearly free cash flow at the stage 1 rate, then at the stage 2 rate. Divide each year's cash flow by (1 + discount rate) raised to that year's number. For the terminal value, either take the final year's cash flow &times; (1 + terminal growth) &divide; (discount rate &minus; terminal growth), or multiply it by an exit multiple, and discount that back too. Enterprise value is the sum. Equity value = enterprise value &minus; net debt, and value per share = equity value &divide; shares.</p>
+  <p class="formula">Terminal value = Final-year FCF &times; (1 + g) &divide; (r &minus; g)</p>
+  <h3>Example</h3>
+  <p>A company's latest free cash flow is &#8377;100 crore. Assume 12% growth for 5 years, then 8% for 5 years, a 12% discount rate and 5% terminal growth. The company has &#8377;200 crore of net debt and 10 crore shares.</p>
+  <ul>
+    <li>The 10 years of cash flow are worth about &#8377;948.9 crore today. Year 10's cash flow is about &#8377;259 crore.</li>
+    <li>Terminal value is about &#8377;3,884 crore, worth about &#8377;1,250.6 crore today.</li>
+    <li>Enterprise value is about &#8377;2,199.5 crore, and equity value about &#8377;1,999.5 crore.</li>
+    <li>Intrinsic value is about <strong>&#8377;199.95 per share</strong>. At a share price of &#8377;150, that is about 33% above the price.</li>
+    <li>About 57% of the value comes from the terminal value, which is why the sensitivity table matters.</li>
+  </ul>
+  <h3>Frequently asked questions</h3>
+  <dl class="faq">
+    <dt>What discount rate should I use?</dt>
+    <dd>Use the return you require for the risk, often the company's weighted average cost of capital (WACC). A higher rate gives a lower value. Try a range in the sensitivity table rather than relying on one number.</dd>
+    <dt>Why must the discount rate be higher than terminal growth?</dt>
+    <dd>The perpetual growth formula divides by their difference. If growth is equal to or above the discount rate, the value has no finite answer. Long-run growth is usually set at or below nominal GDP growth.</dd>
+    <dt>What counts as free cash flow?</dt>
+    <dd>Operating cash flow minus capital expenditure, usually for the last 12 months. Use one unit throughout, for example &#8377; crore for cash flows and crore for the share count.</dd>
+    <dt>Is the result a price target?</dt>
+    <dd>No. A DCF is only as good as its assumptions, and small changes in growth or discount rate move the answer a lot. Use it to test what a price implies, not as a recommendation to buy or sell.</dd>
+  </dl>
+</section>
 <details class="card"><summary>How this calculator works</summary>
   <ul class="notes">
     <li>Free cash flow grows at the stage 1 rate, then at the stage 2 rate. Each year is discounted at the discount rate.</li>

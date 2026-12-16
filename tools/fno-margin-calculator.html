@@ -85,6 +85,30 @@
   <div class="table-wrap"><table id="scen"></table></div>
 </section>
 
+<section class="card explainer" aria-labelledby="about-margin">
+  <h2 id="about-margin">What is F&amp;O margin?</h2>
+  <p>F&amp;O margin is the money a broker blocks when you hold futures or sell options. This calculator estimates it for positions on one underlying. It runs a SPAN-style risk scan on your positions and adds exposure margin, so a hedged position gets credit for its hedge. Every exchange figure, such as the scan range, exposure % and lot size, is an input you set, because exchanges change them often.</p>
+  <h3>How the estimate is calculated</h3>
+  <p>Each position is valued today, then again under 16 scenarios: the price unchanged, up and down by one third, two thirds and all of the scan range, each with volatility up and down, plus two extreme moves of which only a share of the loss counts. The largest loss across the scenarios is the scan risk. The SPAN-style margin is that scan risk minus the net option value (options you bought count as cover, options you sold add their current value), and never below zero. Exposure margin is the exposure % times the notional value of futures and sold options. Total margin is the two added together.</p>
+  <p class="formula">Margin = max(0, worst scenario loss &minus; net option value) + exposure % &times; notional</p>
+  <h3>Example</h3>
+  <p>These settings are made-up round numbers for illustration, not current exchange figures. An index is at 24,000, the scan range is 6%, exposure margin is 2%, and one lot is 50 units.</p>
+  <ul>
+    <li><strong>Short 1 lot of futures at 24,000:</strong> the notional is &#8377;12,00,000. The worst scenario is a 6% rise, a loss of &#8377;72,000, so the SPAN-style margin is &#8377;72,000. Exposure margin is 2% of &#8377;12,00,000, or &#8377;24,000. Total: about <strong>&#8377;96,000</strong>.</li>
+    <li><strong>Add a bought 24,000 call as a hedge:</strong> with 30 days to expiry, 14% volatility and a 6.5% rate, the call is worth about &#8377;450.57 a unit, or &#8377;22,529 for the lot. The hedge caps the loss on a rise, so in this estimate the SPAN-style part falls to zero and only the &#8377;24,000 exposure margin is left. Your own cash needed is about &#8377;46,529: the margin plus the premium you pay for the call.</li>
+  </ul>
+  <h3>Frequently asked questions</h3>
+  <dl class="faq">
+    <dt>Will this match my broker's margin exactly?</dt>
+    <dd>No. It is an estimate using your inputs. It leaves out calendar spread charges, the short option minimum charge, additional or special margins, delivery margins on stock derivatives near expiry, and broker add-ons. Check your broker's margin page for the actual figure.</dd>
+    <dt>Why does buying an option reduce the margin on a sold position?</dt>
+    <dd>A bought option limits how much the combined position can lose in the risk scenarios, so the worst-case loss is smaller. You still pay its premium in full.</dd>
+    <dt>Where do I get the scan range and exposure %?</dt>
+    <dd>From your broker's margin page or the exchange's published SPAN and exposure files for the day. The values on the page when it opens are placeholders.</dd>
+    <dt>Does premium I receive count toward margin?</dt>
+    <dd>The &ldquo;own cash needed&rdquo; line assumes your broker credits premium received toward margin, as most do. If yours does not, you need the full margin plus any premium you pay. To see a strategy's profit and loss, use the <a href="options-payoff-calculator.html">options payoff calculator</a>.</dd>
+  </dl>
+</section>
 <details class="card"><summary>How this estimate works</summary>
   <ul class="notes">
     <li>Each position is valued with Black-Scholes at today's price, then at 16 scenarios: price unchanged, up and down by one third, two thirds and all of the scan range, each with volatility up and down by the volatility scan, plus two extreme moves of which only a share of the loss counts. This is how SPAN risk arrays are built.</li>

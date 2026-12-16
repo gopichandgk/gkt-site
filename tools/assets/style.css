@@ -157,3 +157,13 @@ summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 .muted { color: var(--text-2); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media print { .site-header, .site-footer, .btn, .nav { display: none !important; } .layout { grid-template-columns: 1fr; } }
+
+/* Explainer text under each calculator */
+.explainer { margin-top: 20px; max-width: 78ch; }
+.explainer p, .explainer li, .explainer dd { line-height: 1.65; }
+.explainer p { margin: 0 0 12px; }
+.explainer ul { margin: 0 0 12px; padding-left: 1.25em; }
+.explainer .formula { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; overflow-x: auto; font-weight: 500; }
+.explainer .faq { margin: 0; }
+.explainer .faq dt { font-weight: 600; margin-top: 14px; }
+.explainer .faq dd { margin: 4px 0 0; color: var(--text-2); }
