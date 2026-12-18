@@ -20,15 +20,16 @@
 <body class="theme-gkt">
 <nav class="gkt-nav" aria-label="Main">
   <div class="nav-container">
-    <a href="../index.html" class="logo">GKT</a>
-    <ul class="nav-links">
+    <a href="../index.html" class="logo"><svg class="phx" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="phx-g" gradientUnits="userSpaceOnUse" x1="32" y1="62" x2="32" y2="2"><stop offset="0" stop-color="#ffb020"/><stop offset=".36" stop-color="#ec4c2c"/><stop offset=".72" stop-color="#c0392b"/><stop offset="1" stop-color="#8e2219"/></linearGradient></defs><g fill="url(#phx-g)"><g class="phx-wing phx-wing-l"><path id="phx-w" d="M30 27C23 19 16 10 9 1c1 4 1.5 7.5 3 11-4 .5-8 0-11.5-3 2.5 5 6 9 10.5 12-4 .5-7.5 0-10.5-2 2.5 5 7 8.5 12.5 10.5-3 .5-6 .5-9-.5 4 4.5 10 7.5 18 8.5l8 1z"/></g><g class="phx-wing phx-wing-r"><use href="#phx-w" transform="translate(64 0) scale(-1 1)"/></g><path d="M29 13c0-3.5 2-5.5 5-5 2 .3 3.4 1.8 3.6 3.4l3.4 1.2-3.8 1c-.6 2-2.2 3.4-4.2 3.8-2.4-.4-4-2-4-4.4z"/><path d="M30 10c-2-3-2.5-6-1-9.2.6 3.2 2 5.6 4 7.2z"/><path d="M29.4 12c-2.8-1.4-4.6-4-4.8-7.2 1.8 2.8 3.8 4.4 6 5.2z"/><path d="M32 15c4 5 4.5 17 0 31-4.5-14-4-26 0-31z"/><g class="phx-tail"><path d="M32 41c3.5 7 3 14-1 22-2-7-2.5-15 1-22z"/><path d="M31 42c-4 7-9 12-16 15 4-5 8-10 14.5-16.5z"/><path d="M33 42c4 7 9 12 16 15-4-5-8-10-14.5-16.5z"/></g></g></svg><span>GKT</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="main-links">
       <li><a href="../index.html">Home</a></li>
       <li><a href="../services.html">Services</a></li>
       <li><a href="./" class="active">Tools</a></li>
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </div>
-  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="dcf-calculator.html" aria-current="page">DCF</a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="sip-calculator.html">SIP / SWP<span class="dot" aria-hidden="true"></span><span class="sr-only"> (new)</span></a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="dcf-calculator.html" aria-current="page">DCF</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
 </nav>
 <main>
 <h1>DCF calculator</h1>
@@ -112,6 +113,7 @@
     <li>When most of the value comes from the terminal year, the result depends heavily on your long-run assumptions.</li>
   </ul>
 </details>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">Keep going</h2><div class="tools-grid"><a class="tool-card" href="cagr-calculator.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h2>CAGR calculator</h2><p>Compound annual growth between two values, by years or by dates.</p><span class="go" aria-hidden="true">Open &rarr;</span></a><a class="tool-card" href="xirr-calculator.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3M13 15l2 2 3-4"/></svg><h2>XIRR calculator</h2><p>Annualised return for SIPs and irregular cash flows, the same way Excel does it.</p><span class="go" aria-hidden="true">Open &rarr;</span></a><a class="tool-card" href="sip-calculator.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-2"/><path d="M11 16v-5"/><path d="M15 16V8"/><path d="M19 16V5"/><path d="M5 10l5-4 3 2 6-5"/></svg><h2>SIP, SWP and lumpsum calculator <span class="badge">New</span></h2><p>Project a monthly SIP, a lumpsum or SWP withdrawals, after inflation and against a safe rate.</p><span class="go" aria-hidden="true">Open &rarr;</span></a></div><p class="related-all"><a href="./">See all calculators &rarr;</a></p></section>
 <p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
 </main>
 <footer class="footer">

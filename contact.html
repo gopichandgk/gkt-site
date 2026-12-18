@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Contact GKT - Get in touch with us" />
@@ -205,13 +206,48 @@
         font-size: 0.9rem;
       }
     }
+    /* GKT phoenix mark, phone menu and smooth page changes */
+    .nav-container { position: relative; }
+    .logo { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .phx { width: 38px; height: 38px; flex: none; overflow: visible; filter: drop-shadow(0 2px 6px rgba(231, 76, 60, 0.25));
+      transition: transform 0.4s cubic-bezier(.2,.7,.2,1), filter 0.4s cubic-bezier(.2,.7,.2,1); animation: phx-rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+    .phx .phx-wing { transform-box: view-box; transition: transform 0.45s cubic-bezier(.2,.7,.2,1); }
+    .phx .phx-wing-l { transform-origin: 30px 34px; }
+    .phx .phx-wing-r { transform-origin: 34px 34px; }
+    .logo:hover .phx { transform: translateY(-2px); filter: drop-shadow(0 4px 10px rgba(236, 76, 44, 0.45)); }
+    .logo:hover .phx .phx-wing-l { transform: rotate(-6deg); }
+    .logo:hover .phx .phx-wing-r { transform: rotate(6deg); }
+    @keyframes phx-rise { from { opacity: 0; transform: translateY(6px) scale(0.9); } to { opacity: 1; transform: none; } }
+    .menu-btn { display: none; width: 42px; height: 42px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; padding: 10px; flex-direction: column; justify-content: center; gap: 5px; }
+    .menu-btn span { display: block; height: 2px; width: 22px; border-radius: 2px; background: #1a1a1a; transition: transform 0.3s ease, opacity 0.2s ease; }
+    .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    nav { view-transition-name: gkt-nav; }
+    @view-transition { navigation: auto; }
+    @media (max-width: 768px) {
+      .menu-btn { display: inline-flex; }
+      .phx { width: 34px; height: 34px; }
+      .nav-links { display: flex !important; position: absolute; top: calc(100% + 14px); right: 0.75rem; min-width: 190px; flex-direction: column; gap: 0 !important; padding: 0.4rem;
+        background: #fff; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 16px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14); font-size: 1rem !important;
+        opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.98); transform-origin: top right; transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
+      nav.open .nav-links { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s; }
+      .nav-links a { display: block; padding: 0.7rem 0.9rem; border-radius: 10px; }
+      .nav-links a::after { display: none; }
+      .nav-links a:hover { background: #fff1ee; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition { navigation: none; }
+      .phx, .phx-hero, .hero-mark::before { animation: none !important; }
+    }
   </style>
 </head>
 <body>
   <nav>
     <div class="nav-container">
-      <a href="index.html" class="logo">GKT</a>
-      <ul class="nav-links">
+      <a href="index.html" class="logo"><svg class="phx" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="phx-g" gradientUnits="userSpaceOnUse" x1="32" y1="62" x2="32" y2="2"><stop offset="0" stop-color="#ffb020"/><stop offset=".36" stop-color="#ec4c2c"/><stop offset=".72" stop-color="#c0392b"/><stop offset="1" stop-color="#8e2219"/></linearGradient></defs><g fill="url(#phx-g)"><g class="phx-wing phx-wing-l"><path id="phx-w" d="M30 27C23 19 16 10 9 1c1 4 1.5 7.5 3 11-4 .5-8 0-11.5-3 2.5 5 6 9 10.5 12-4 .5-7.5 0-10.5-2 2.5 5 7 8.5 12.5 10.5-3 .5-6 .5-9-.5 4 4.5 10 7.5 18 8.5l8 1z"/></g><g class="phx-wing phx-wing-r"><use href="#phx-w" transform="translate(64 0) scale(-1 1)"/></g><path d="M29 13c0-3.5 2-5.5 5-5 2 .3 3.4 1.8 3.6 3.4l3.4 1.2-3.8 1c-.6 2-2.2 3.4-4.2 3.8-2.4-.4-4-2-4-4.4z"/><path d="M30 10c-2-3-2.5-6-1-9.2.6 3.2 2 5.6 4 7.2z"/><path d="M29.4 12c-2.8-1.4-4.6-4-4.8-7.2 1.8 2.8 3.8 4.4 6 5.2z"/><path d="M32 15c4 5 4.5 17 0 31-4.5-14-4-26 0-31z"/><g class="phx-tail"><path d="M32 41c3.5 7 3 14-1 22-2-7-2.5-15 1-22z"/><path d="M31 42c-4 7-9 12-16 15 4-5 8-10 14.5-16.5z"/><path d="M33 42c4 7 9 12 16 15-4-5-8-10-14.5-16.5z"/></g></g></svg><span>GKT</span></a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="main-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="tools/">Tools</a></li>
@@ -315,6 +351,17 @@
         submitBtn.textContent = 'Send Message';
       }
     });
+  </script>
+  <script>
+    (function () {
+      var nav = document.querySelector('nav'), btn = nav && nav.querySelector('.menu-btn');
+      if (!btn) return;
+      function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      btn.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+      nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+      document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+    })();
   </script>
 </body>
 </html>
