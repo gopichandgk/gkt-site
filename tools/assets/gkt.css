@@ -196,3 +196,21 @@ body.theme-gkt { background: linear-gradient(160deg, #ffffff 0%, #f7f8fa 55%, #f
   .theme-gkt .seg-lg button { padding: 9px 6px; }
 }
 @media print { .gkt-nav, .theme-gkt .footer { display: none !important; } }
+
+/* ---------- Ember colour: headings and tool icons ---------- */
+:root { --ember: linear-gradient(100deg, #1a1a1a 0%, #5a1210 22%, #b51f18 52%, #e2481c 80%, #f2711f 100%); }
+.theme-gkt main h1 {
+  background: var(--ember); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: #8e1616; padding-bottom: 0.06em;
+}
+.theme-gkt .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #b51f18; background: linear-gradient(90deg, #fff1ee, #fff6ea); padding: 0.3rem 0.7rem; border-radius: 999px; margin: 0 0 0.9rem; }
+.theme-gkt .tool-card .ico { stroke: url(#ember); background: linear-gradient(135deg, #fff3ee 0%, #ffe6d9 100%);
+  transition: background 0.3s var(--ease), stroke 0.3s ease, transform 0.3s var(--ease); }
+.theme-gkt .tool-card:hover .ico { background: linear-gradient(135deg, #8e1616 0%, #d9261c 55%, #f7801f 100%); stroke: #fff; transform: scale(1.06) rotate(-3deg); }
+.theme-gkt .tool-card h2 { transition: color 0.2s ease; }
+.theme-gkt .tool-card:hover h2 { color: #b51f18; }
+.theme-gkt .group-title { display: flex; align-items: center; gap: 0.6rem; }
+.theme-gkt .group-title::before { content: ""; width: 20px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #b51f18, #f2711f); }
+svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .theme-gkt .tool-card:hover .ico { transform: none; } }
