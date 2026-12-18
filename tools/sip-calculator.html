@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIP, SWP and lumpsum calculator with inflation and risk-adjusted returns | GKT</title>
+  <meta name="description" content="Free SIP, step-up SIP, SWP and lumpsum calculator with a growth chart, value in today’s money, a comparison with a safe interest rate and the Sharpe ratio.">
+  <meta property="og:title" content="SIP, SWP and lumpsum calculator with inflation and risk-adjusted returns">
+  <meta property="og:description" content="Free SIP, step-up SIP, SWP and lumpsum calculator with a growth chart, value in today’s money, a comparison with a safe interest rate and the Sharpe ratio.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gophoeniks.com/tools/sip-calculator.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gkt.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SIP, SWP and lumpsum calculator with inflation and risk-adjusted returns","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"publisher":{"@type":"Organization","name":"GKT Pvt Ltd"}}</script>
+</head>
+<body class="theme-gkt">
+<nav class="gkt-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="../index.html" class="logo"><svg class="phx" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="phx-g" gradientUnits="userSpaceOnUse" x1="32" y1="62" x2="32" y2="2"><stop offset="0" stop-color="#ffb020"/><stop offset=".36" stop-color="#ec4c2c"/><stop offset=".72" stop-color="#c0392b"/><stop offset="1" stop-color="#8e2219"/></linearGradient></defs><g fill="url(#phx-g)"><g class="phx-wing phx-wing-l"><path id="phx-w" d="M30 27C23 19 16 10 9 1c1 4 1.5 7.5 3 11-4 .5-8 0-11.5-3 2.5 5 6 9 10.5 12-4 .5-7.5 0-10.5-2 2.5 5 7 8.5 12.5 10.5-3 .5-6 .5-9-.5 4 4.5 10 7.5 18 8.5l8 1z"/></g><g class="phx-wing phx-wing-r"><use href="#phx-w" transform="translate(64 0) scale(-1 1)"/></g><path d="M29 13c0-3.5 2-5.5 5-5 2 .3 3.4 1.8 3.6 3.4l3.4 1.2-3.8 1c-.6 2-2.2 3.4-4.2 3.8-2.4-.4-4-2-4-4.4z"/><path d="M30 10c-2-3-2.5-6-1-9.2.6 3.2 2 5.6 4 7.2z"/><path d="M29.4 12c-2.8-1.4-4.6-4-4.8-7.2 1.8 2.8 3.8 4.4 6 5.2z"/><path d="M32 15c4 5 4.5 17 0 31-4.5-14-4-26 0-31z"/><g class="phx-tail"><path d="M32 41c3.5 7 3 14-1 22-2-7-2.5-15 1-22z"/><path d="M31 42c-4 7-9 12-16 15 4-5 8-10 14.5-16.5z"/><path d="M33 42c4 7 9 12 16 15-4-5-8-10-14.5-16.5z"/></g></g></svg><span>GKT</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="main-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="./" class="active">Tools</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="tool-tabs"><div class="tool-tabs-inner" aria-label="Calculators"><a href="./">All tools</a><a href="sip-calculator.html" aria-current="page">SIP / SWP<span class="dot" aria-hidden="true"></span><span class="sr-only"> (new)</span></a><a href="cagr-calculator.html">CAGR</a><a href="xirr-calculator.html">XIRR</a><a href="dcf-calculator.html">DCF</a><a href="fno-margin-calculator.html">F&amp;O margin</a><a href="options-payoff-calculator.html">Options payoff</a><a href="emi-calculator.html">EMI</a></div></div>
+</nav>
+<main>
+<h1>SIP, SWP and lumpsum calculator</h1>
+<p class="lede">See how a monthly SIP or a one-time investment could grow, or how long monthly withdrawals from a corpus would last. Then see what it's worth after inflation and how it compares with a safe interest rate.</p>
+<div class="layout">
+  <form class="card" id="form">
+    <div class="seg seg-lg" id="mode" role="group" aria-label="Plan type"><button type="button" data-value="sip" aria-pressed="true">SIP</button><button type="button" data-value="lump" aria-pressed="false">Lumpsum</button><button type="button" data-value="swp" aria-pressed="false">SWP</button></div>
+    <p class="mode-note" id="modeNote">Invest a fixed amount every month.</p>
+
+    <div data-mode="sip">
+      <div class="field"><div class="lbl"><label for="sAmt">Monthly investment</label><button type="button" class="info" aria-label="Help: monthly investment" aria-expanded="false" aria-controls="t-sAmt">i</button></div>
+        <p class="tip" id="t-sAmt" role="note" hidden>The amount you invest every month, in rupees and without commas. For example, enter 10000 for &#8377;10,000. Each instalment is counted at the start of its month.</p>
+        <div class="input-affix"><span>&#8377;</span><input id="sAmt" type="number" step="any" min="0" value="10000" inputmode="decimal"></div></div>
+      <div class="field"><div class="lbl"><label for="step">Yearly step-up</label><button type="button" class="info" aria-label="Help: yearly step-up" aria-expanded="false" aria-controls="t-step">i</button></div>
+        <p class="tip" id="t-step" role="note" hidden>How much you raise the SIP once a year. Enter 10 if your &#8377;10,000 SIP becomes &#8377;11,000 in the second year. Enter 0 to keep it the same. Many people match it to the pay rise they expect.</p>
+        <div class="input-affix"><input id="step" type="number" step="any" min="0" value="0" inputmode="decimal"><span>%</span></div></div>
+    </div>
+
+    <div data-mode="lump" hidden>
+      <div class="field"><div class="lbl"><label for="lAmt">One-time investment</label><button type="button" class="info" aria-label="Help: one-time investment" aria-expanded="false" aria-controls="t-lAmt">i</button></div>
+        <p class="tip" id="t-lAmt" role="note" hidden>The amount you invest once, at the start. For example, enter 500000 for &#8377;5 lakh. It then grows at the expected return for the whole period.</p>
+        <div class="input-affix"><span>&#8377;</span><input id="lAmt" type="number" step="any" min="0" value="500000" inputmode="decimal"></div></div>
+    </div>
+
+    <div data-mode="swp" hidden>
+      <div class="field"><div class="lbl"><label for="corpus">Starting amount</label><button type="button" class="info" aria-label="Help: starting amount" aria-expanded="false" aria-controls="t-corpus">i</button></div>
+        <p class="tip" id="t-corpus" role="note" hidden>The money invested when withdrawals begin, such as a retirement fund. For example, enter 5000000 for &#8377;50 lakh. It keeps earning the expected return while you withdraw.</p>
+        <div class="input-affix"><span>&#8377;</span><input id="corpus" type="number" step="any" min="0" value="5000000" inputmode="decimal"></div></div>
+      <div class="field"><div class="lbl"><label for="wAmt">Monthly withdrawal</label><button type="button" class="info" aria-label="Help: monthly withdrawal" aria-expanded="false" aria-controls="t-wAmt">i</button></div>
+        <p class="tip" id="t-wAmt" role="note" hidden>What you take out each month. The first withdrawal comes at the end of the first month, after that month's growth.</p>
+        <div class="input-affix"><span>&#8377;</span><input id="wAmt" type="number" step="any" min="0" value="30000" inputmode="decimal"></div></div>
+      <div class="field"><div class="lbl"><label for="wStep">Yearly increase in withdrawal</label><button type="button" class="info" aria-label="Help: yearly increase in withdrawal" aria-expanded="false" aria-controls="t-wStep">i</button></div>
+        <p class="tip" id="t-wStep" role="note" hidden>Raise the withdrawal once a year so it keeps up with prices. Enter the same figure as inflation below to keep your spending power about steady, or 0 for a fixed amount.</p>
+        <div class="input-affix"><input id="wStep" type="number" step="any" min="0" value="5" inputmode="decimal"><span>%</span></div></div>
+    </div>
+
+    <div class="row2">
+      <div class="field"><div class="lbl"><label for="ret">Expected return</label><button type="button" class="info" aria-label="Help: expected return" aria-expanded="false" aria-controls="t-ret">i</button></div>
+        <p class="tip" id="t-ret" role="note" hidden>The yearly return you want to plan with, after fund costs, as a compound (CAGR) rate. A fund's long-run CAGR is a starting point, but past returns don't promise future ones. Try a lower figure too.</p>
+        <div class="input-affix"><input id="ret" type="number" step="any" value="12" inputmode="decimal"><span>% a year</span></div></div>
+      <div class="field"><div class="lbl"><label for="yrs">Period</label><button type="button" class="info" aria-label="Help: period" aria-expanded="false" aria-controls="t-yrs">i</button></div>
+        <p class="tip" id="t-yrs" role="note" hidden>How many years you invest, or keep withdrawing. Decimals work: 7.5 means seven years and six months.</p>
+        <div class="input-affix"><input id="yrs" type="number" step="any" min="0" value="10" inputmode="decimal"><span>years</span></div></div>
+    </div>
+
+    <h3 class="form-sub">Real and risk-adjusted view</h3>
+    <div class="row2">
+      <div class="field"><div class="lbl"><label for="inf">Inflation</label><button type="button" class="info" aria-label="Help: inflation" aria-expanded="false" aria-controls="t-inf">i</button></div>
+        <p class="tip" id="t-inf" role="note" hidden>How fast you expect prices to rise each year. The RBI aims to keep consumer price inflation near 4%, but your own costs, such as school fees or healthcare, may rise faster. This turns future rupees into today's money.</p>
+        <div class="input-affix"><input id="inf" type="number" step="any" value="5" inputmode="decimal"><span>%</span></div></div>
+      <div class="field"><div class="lbl"><label for="safe">Safe interest rate</label><button type="button" class="info" aria-label="Help: safe interest rate" aria-expanded="false" aria-controls="t-safe">i</button></div>
+        <p class="tip" id="t-safe" role="note" hidden>What you could earn today with very little risk, such as your bank's fixed deposit rate or a government bond yield. Check the current rate and enter it, for example 7. Your plan is compared with putting the same money in at this rate.</p>
+        <div class="input-affix"><input id="safe" type="number" step="any" value="7" inputmode="decimal"><span>%</span></div></div>
+    </div>
+    <div class="field"><div class="lbl"><label for="vol">Volatility (optional)</label><button type="button" class="info" aria-label="Help: volatility" aria-expanded="false" aria-controls="t-vol">i</button></div>
+      <p class="tip" id="t-vol" role="note" hidden>How much the yearly return usually swings up and down (its standard deviation). Broad equity index funds have often been in the mid-teens to around 20; debt funds are usually much lower. Fund factsheets often list it. Leave it empty to skip the Sharpe ratio.</p>
+      <div class="input-affix"><input id="vol" type="number" step="any" min="0" value="15" inputmode="decimal"><span>% a year</span></div></div>
+    <div class="btn-row"><button type="button" class="btn" id="share">Copy link to these inputs</button><button type="button" class="btn" id="csv">Download table (CSV)</button></div>
+  </form>
+  <section aria-live="polite" id="results">
+    <div class="card">
+      <div class="error" id="err"></div>
+      <div class="stats">
+        <div class="stat hero wide"><div class="k" id="heroK">Value after 10 years</div><div class="v" id="hero">&mdash;</div><div class="s" id="heroS"></div></div>
+      </div>
+      <div class="split" id="split" aria-hidden="true"><span class="a" id="splitA"></span><span class="b" id="splitB"></span></div>
+      <div class="split-key" id="splitKey"></div>
+      <div class="stats" id="stats"></div>
+      <h3 class="chart-title">Growth over time</h3>
+      <div class="legend" id="legend"></div>
+      <div id="chart"></div>
+    </div>
+    <div class="card">
+      <h2>Year by year</h2>
+      <div class="table-wrap" style="max-height:480px;overflow:auto"><table id="tbl"></table></div>
+    </div>
+  </section>
+</div>
+<section class="card explainer" aria-labelledby="about-sip">
+  <h2 id="about-sip">What are SIP, lumpsum and SWP?</h2>
+  <p>A SIP, or systematic investment plan, puts a fixed amount into a mutual fund every month. A lumpsum is one larger amount invested at once. An SWP, or systematic withdrawal plan, does the reverse of a SIP: you start with a corpus and take out a fixed amount every month while the rest stays invested. This calculator projects all three at a steady yearly return, then shows the result in today's money and next to a safe interest rate.</p>
+  <h3>How the projection is calculated</h3>
+  <p>The yearly return is turned into the monthly rate that compounds back to it: (1 + yearly return)<sup>1/12</sup> &minus; 1. Each SIP instalment goes in at the start of its month and earns that month's growth. An SWP withdrawal comes out at the end of each month. A step-up raises the instalment or withdrawal once every 12 months.</p>
+  <p class="formula">SIP value = P &times; [(1 + i)<sup>n</sup> &minus; 1] &divide; i &times; (1 + i), where i = (1 + r)<sup>1/12</sup> &minus; 1</p>
+  <p>The real return after inflation is (1 + return) &divide; (1 + inflation) &minus; 1, and a future amount in today's money is that amount &divide; (1 + inflation)<sup>years</sup>. The Sharpe ratio is (return &minus; safe rate) &divide; volatility: how much extra return you expect for each unit of ups and downs you accept.</p>
+  <h3>Example</h3>
+  <p>&#8377;10,000 a month for 10 years at 12% a year puts in &#8377;12,00,000 and grows to about <strong>&#8377;22,40,359</strong>. At 5% inflation that is about &#8377;13,75,386 in today's money, a real return of about 6.67% a year. The same SIP at a 7% safe rate would reach about &#8377;17,20,189, so the plan's expected reward for taking risk is about &#8377;5.2 lakh.</p>
+  <h3>Frequently asked questions</h3>
+  <dl class="faq">
+    <dt>Why is my result lower than on some other SIP calculators?</dt>
+    <dd>Many calculators divide the yearly rate by 12, so 12% becomes 1% a month. That compounds to about 12.68% a year and shows about &#8377;23,23,391 for the example above. This page keeps 12% a year meaning 12% a year, the same as CAGR and XIRR, so you can compare the result with a fund's reported returns.</dd>
+    <dt>What does "return after inflation" tell me?</dt>
+    <dd>How fast your spending power grows. A 12% return with 5% inflation grows what your money can buy by about 6.67% a year, not 12%.</dd>
+    <dt>What is a good Sharpe ratio?</dt>
+    <dd>Higher means more expected return for the swings you sit through. It is most useful for comparing two options with the same safe rate, such as two funds, rather than as a pass mark on its own.</dd>
+    <dt>Does a projection like this include tax?</dt>
+    <dd>No. Capital gains tax, exit loads and changing returns all affect what you actually get. Check your own fund's details and the current tax rules.</dd>
+    <dt>How do I check what my existing SIP actually earned?</dt>
+    <dd>Use the <a href="xirr-calculator.html">XIRR calculator</a>. It takes your real instalment dates and today's value and gives the yearly return you got.</dd>
+  </dl>
+</section>
+<details class="card"><summary>How this calculator works</summary>
+  <ul class="notes">
+    <li>Monthly rate i = (1 + yearly return)<sup>1/12</sup> &minus; 1, so 12% a year compounds to exactly 12% a year.</li>
+    <li>SIP instalments are invested at the start of each month. A lumpsum is invested at the start. SWP withdrawals come out at the end of each month; if the money runs out, the last withdrawal is whatever is left.</li>
+    <li>"Same plan at the safe rate" reruns the plan with the safe interest rate as the return.</li>
+    <li>Real return = (1 + return) &divide; (1 + inflation) &minus; 1. Today's money = future amount &divide; (1 + inflation)<sup>years</sup>.</li>
+    <li>Sharpe ratio = (expected return &minus; safe rate) &divide; volatility. Returns are assumed steady; real returns move around, so actual results will differ.</li>
+  </ul>
+</details>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">Keep going</h2><div class="tools-grid"><a class="tool-card" href="xirr-calculator.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3M13 15l2 2 3-4"/></svg><h2>XIRR calculator</h2><p>Annualised return for SIPs and irregular cash flows, the same way Excel does it.</p><span class="go" aria-hidden="true">Open &rarr;</span></a><a class="tool-card" href="cagr-calculator.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h2>CAGR calculator</h2><p>Compound annual growth between two values, by years or by dates.</p><span class="go" aria-hidden="true">Open &rarr;</span></a><a class="tool-card" href="emi-calculator.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><h2>EMI calculator</h2><p>Loan EMI with a full amortization schedule, prepayments and CSV download.</p><span class="go" aria-hidden="true">Open &rarr;</span></a></div><p class="related-all"><a href="./">See all calculators &rarr;</a></p></section>
+<p class="disclaimer">These calculators give estimates for learning and planning. They are not investment, tax or legal advice, and they are not a recommendation to buy or sell any security. Check figures with your broker, the exchange or a registered adviser before you act. Everything you enter stays in your browser.</p>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; <span id="yr"></span> GKT Pvt Ltd. All rights reserved.</p>
+    <p>Building Proprietary Trading Intelligence and Systems</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="./">Tools</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/fincalc.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/js/sip.js"></script>
+</body>
+</html>

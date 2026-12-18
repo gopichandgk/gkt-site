@@ -116,6 +116,81 @@
     return out;
   }
 
+  /* ---------- SIP, SWP and lumpsum growth ---------- */
+
+  // Monthly rate that compounds to the given yearly rate, so 12% a year stays 12% a year (the CAGR and XIRR meaning).
+  function monthlyRate(annual) {
+    if (!(annual > -1)) fail('The yearly return must be above -100%.');
+    return Math.pow(1 + annual, 1 / 12) - 1;
+  }
+  // Return after inflation (Fisher): (1 + nominal) / (1 + inflation) - 1.
+  function realReturn(nominal, inflation) { return (1 + nominal) / (1 + inflation) - 1; }
+  // A future amount expressed in today's money.
+  function todaysValue(amount, inflation, years) { return amount / Math.pow(1 + inflation, years); }
+  // Sharpe ratio: return above the safe rate for each unit of yearly volatility.
+  function sharpe(ret, safeRate, volatility) { return volatility > 0 ? (ret - safeRate) / volatility : NaN; }
+
+  function checkPlan(o) {
+    var n = Math.round((o.years || 0) * 12);
+    if (!(n >= 1)) fail('Enter how many years, at least one month.');
+    if (n > 1200) fail('The period can be at most 100 years.');
+    return n;
+  }
+
+  /*
+   * Growth of regular monthly investments and/or a one-time amount.
+   * o: monthly (paid at the start of each month), lumpsum (invested at the start), annualReturn,
+   *    years, stepUp (yearly rise in the monthly amount, e.g. 0.1 for 10%).
+   * path[m] is the position after m months: { month, invested, value }.
+   */
+  function growth(o) {
+    var n = checkPlan(o), i = monthlyRate(o.annualReturn), sip = o.monthly || 0, lump = o.lumpsum || 0, step = o.stepUp || 0;
+    if (sip < 0 || lump < 0) fail('Amounts cannot be negative.');
+    if (!(sip > 0) && !(lump > 0)) fail('Enter an amount to invest.');
+    if (!(step > -1)) fail('The yearly step-up must be above -100%.');
+    var value = lump, invested = lump, path = [{ month: 0, invested: invested, value: value }], instalment = sip;
+    for (var m = 0; m < n; m++) {
+      if (m > 0 && m % 12 === 0) instalment *= 1 + step;
+      value += instalment; invested += instalment;
+      value *= 1 + i;
+      path.push({ month: m + 1, invested: invested, value: value });
+    }
+    return { months: n, monthlyRate: i, futureValue: value, invested: invested, gain: value - invested,
+      lastInstalment: sip > 0 ? instalment : 0, path: path };
+  }
+
+  /*
+   * Systematic withdrawal plan: the corpus earns the return and a withdrawal comes out at the end of each month.
+   * o: corpus, withdrawal (first monthly withdrawal), annualReturn, years, stepUp (yearly rise in the withdrawal).
+   * Stops early if the money runs out; the last withdrawal is then whatever was left.
+   */
+  function swp(o) {
+    var n = checkPlan(o), i = monthlyRate(o.annualReturn), step = o.stepUp || 0;
+    if (!(o.corpus > 0)) fail('Enter the amount you start with.');
+    if (!(o.withdrawal > 0)) fail('Enter the monthly withdrawal.');
+    if (!(step > -1)) fail('The yearly increase must be above -100%.');
+    var bal = o.corpus, w = o.withdrawal, total = 0, path = [{ month: 0, balance: bal, withdrawn: 0, withdrawal: 0 }], ranOut = null, last = 0;
+    for (var m = 0; m < n; m++) {
+      if (m > 0 && m % 12 === 0) w *= 1 + step;
+      bal *= 1 + i;
+      var take = Math.min(w, bal);
+      bal -= take; total += take; last = take;
+      if (bal < 1e-6) bal = 0;
+      path.push({ month: m + 1, balance: bal, withdrawn: total, withdrawal: take });
+      if (bal === 0) { ranOut = m + 1; break; }
+    }
+    return { months: n, monthlyRate: i, finalBalance: bal, totalWithdrawn: total, ranOutAfter: ranOut, lastWithdrawal: last, path: path };
+  }
+
+  // The level monthly withdrawal (end of month) that uses up the corpus in exactly `years`.
+  function swpMaxWithdrawal(corpus, annualReturn, years) {
+    var n = Math.round(years * 12), i = monthlyRate(annualReturn);
+    if (!(corpus > 0) || !(n >= 1)) fail('Enter the amount and the period.');
+    if (Math.abs(i) < 1e-12) return corpus / n;
+    var p = Math.pow(1 + i, n);
+    return corpus * i * p / (p - 1);
+  }
+
   /* ---------- DCF ---------- */
 
   /*
@@ -348,6 +423,8 @@
     parseDate: parseDate, addMonths: addMonths, fmtISO: fmtISO, daysBetween: daysBetween,
     cagr: cagr, futureValue: futureValue, yearsFromDates: yearsFromDates,
     xnpv: xnpv, xirr: xirr, sipFlows: sipFlows,
+    monthlyRate: monthlyRate, realReturn: realReturn, todaysValue: todaysValue, sharpe: sharpe,
+    growth: growth, swp: swp, swpMaxWithdrawal: swpMaxWithdrawal,
     dcf: dcf,
     emi: emi, amortization: amortization,
     normCdf: normCdf, bsPrice: bsPrice,
